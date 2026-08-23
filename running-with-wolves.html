@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 граней женщины — курс архетипов и расстановок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ochre: #D4A574;
+            --dark-brown: #8B4513;
+            --cream: #F5E6D3;
+            --deep-red: #C41E3A;
+            --dark: #2D2D2D;
+            --muted: #A0826D;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            color: var(--dark);
+            background-color: var(--cream);
+            line-height: 1.7;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--cream);
+            border-bottom: 2px solid var(--ochre);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--deep-red);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--ochre);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--cream) 0%, #F0DFC9 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🐺";
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            font-size: 200px;
+            opacity: 0.08;
+            transform: rotate(-15deg);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-brown);
+            font-weight: bold;
+            letter-spacing: -1px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            background-color: var(--deep-red);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #A01830;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-brown);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        section h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--ochre);
+            margin: 1rem auto 0;
+        }
+
+        /* ABOUT COURSE */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--ochre);
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--muted);
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--ochre), var(--dark-brown));
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-size: 5rem;
+        }
+
+        /* MODULES */
+        .modules {
+            background-color: var(--cream);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .module-card {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--deep-red);
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .module-number {
+            display: inline-block;
+            background-color: var(--ochre);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 45px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .module-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.8rem;
+        }
+
+        .module-card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* LEADERS */
+        .leaders {
+            background-color: white;
+        }
+
+        .leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .leader-card {
+            text-align: center;
+        }
+
+        .leader-photo {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .leader-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .leader-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-card .title {
+            color: var(--ochre);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .leader-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* FORMAT & DETAILS */
+        .details {
+            background-color: var(--cream);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .detail-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .detail-item h3 {
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-item p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .detail-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* PRICING */
+        .pricing {
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            color: white;
+        }
+
+        .pricing h2::after {
+            background-color: var(--ochre);
+        }
+
+        .price-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 4px;
+            max-width: 500px;
+            margin: 2rem auto;
+            border: 2px solid var(--ochre);
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .price-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 1rem 0;
+        }
+
+        .price-details {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* SIGNUP FORM */
+        .signup {
+            background-color: white;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: linear-gradient(135deg, var(--cream) 0%, #F0DFC9 100%);
+            padding: 2.5rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--deep-red);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-brown);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--ochre);
+            border-radius: 2px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--deep-red);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            background-color: var(--deep-red);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 2px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .form-submit:hover {
+            background-color: #A01830;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-brown);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 0;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* UTILITY */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">✨ 8 граней женщины</div>
+            <div>
+                <a href="#about">О курсе</a>
+                <a href="#modules">Программа</a>
+                <a href="#leaders">Ведущие</a>
+                <a href="#signup">Записаться</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Возвращение к себе через расстановки</h1>
+        <p>8 встреч для встречи с вашей дикой женщиной и разрешения себе жить свою жизнь</p>
+        <button class="cta-button" onclick="document.getElementById('signup').scrollIntoView();">Записаться</button>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>О курсе</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Что вы получите</h3>
+                    <p>8 интенсивных встреч в малой группе (не более 7 человек), где вы исследуете свою женскую природу через расстановки и кино. На каждой встрече — глубокая работа с архетипами, интуицией, желанием и отношениями.</p>
+                    
+                    <h3>Архетипы женской природы</h3>
+                    <p>Каждый модуль раскрывает определённый архетип и грань женской психологии. Через сказки, образы и расстановки вы встречаетесь с разными аспектами себя. Вы вернёте то, что потеряли или забыли.</p>
+                    
+                    <h3>Расстановки с кино</h3>
+                    <p>Каждая встреча сочетает просмотр фильма и системные расстановки. Герои фильмов становятся зеркалом вашего внутреннего путешествия. Вы не просто смотрите — вы переживаете, осознаёте, трансформируетесь.</p>
+                </div>
+
+                <div class="about-image">
+                    📚✨🎬
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES -->
+    <section id="modules" class="modules">
+        <div class="container">
+            <h2>8 модулей вашего пути</h2>
+            <p class="subtitle text-center">Каждый модуль — 2 встречи по субботам, раз в две недели</p>
+
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-number">1</div>
+                    <h3>Где моя дикая женщина?</h3>
+                    <p>Диагностическая расстановка. Вы исследуете, где потеряли контакт со своими желаниями. Фильм "Дикая" (2014).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">2</div>
+                    <h3>Чужие голоса и мой голос</h3>
+                    <p>Какие женские сценарии действительно ваши? Отделение от ожиданий семьи. Фильм "Потерянная дочь" (2021).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">3</div>
+                    <h3>Хищник внутри и снаружи</h3>
+                    <p>Встреча с разрушительными силами. Восстановление способности защищать себя. Фильм "Девушка, подающая надежды" (2020).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">4</div>
+                    <h3>Возвращение инстинкта</h3>
+                    <p>Восстановление связи с телом и интуицией. Обнаружение своего "да" и "нет". Фильм "Пианино" (1993).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">5</div>
+                    <h3>Женщина и её желание</h3>
+                    <p>Чего я хочу, если перестану жить из долженствования? Встреча с истинным желанием. Фильм "Худший человек на свете" (2021).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">6</div>
+                    <h3>Любовь без потери себя</h3>
+                    <p>Быть в отношениях и оставаться собой. Природа близости и доверия. Фильм "Портрет девушки в огне" (2019).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">7</div>
+                    <h3>Женщины моего рода</h3>
+                    <p>Уважение к предкам и выбор собственного пути. Принадлежность без самоотрицания. Фильм "Леди Бёрд" (2017).</p>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-number">8</div>
+                    <h3>Возвращение домой</h3>
+                    <p>Итоговая расстановка. Интеграция всех частей себя. Что означает для меня вернуться домой? Фильм "Земля кочевников" (2020).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERS -->
+    <section id="leaders" class="leaders">
+        <div class="container">
+            <h2>Ведущие курса</h2>
+
+            <div class="leaders-grid">
+                <div class="leader-card">
+                    <div class="leader-photo">
+                        <img src="leaders.jpg" alt="Виктория Печененко">
+                    </div>
+                    <h3>Виктория Печененко</h3>
+                    <p class="title">Куратор и ведущая расстановок</p>
+                    <p>Специалист по бизнес-расстановкам и системным расстановкам. Куратор курса "Денежные расстановки на картах".</p>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-photo">
+                        <img src="leaders.jpg" alt="Виктория Добровольская">
+                    </div>
+                    <h3>Виктория Добровольская</h3>
+                    <p class="title">Куратор и таролог</p>
+                    <p>Таролог и специалист по системным расстановкам. Куратор курса "Денежные расстановки на картах".</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILS -->
+    <section class="details">
+        <div class="container">
+            <h2>Формат и детали</h2>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-icon">📅</div>
+                    <h3>График</h3>
+                    <p>8 встреч по субботам, раз в две недели. Целый день, с утра до вечера (7-8 часов).</p>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">👥</div>
+                    <h3>Группа</h3>
+                    <p>Максимум 7 человек. На каждой встрече участвуют все 7 человек: 6 заместителей и 1 клиент.</p>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">💻</div>
+                    <h3>Онлайн-расстановки</h3>
+                    <p>Встречи проходят онлайн. Заместители представляют элементы вашей системы и внутреннего мира.</p>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">🎬</div>
+                    <h3>Кино + расстановки</h3>
+                    <p>Каждая встреча начинается с просмотра фильма, затем следует расстановка на озвученную тему.</p>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">🌿</div>
+                    <h3>Психологический подход</h3>
+                    <p>Работа основана на глубинной психологии, архетипах и образах из сказочной традиции.</p>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">✨</div>
+                    <h3>Трансформация</h3>
+                    <p>Встречи ведут к интеграции, целостности и возвращению к себе. Каждый модуль — шаг вашего пути.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Стоимость</h2>
+            <div class="price-box">
+                <p>Один модуль (2 встречи)</p>
+                <div class="price-amount">€120</div>
+                <p class="price-description">Пилотный проект со скидкой</p>
+                <div class="price-details">
+                    Всего: €480 за полный курс (8 встреч, 4 модуля)<br>
+                    или €120 за каждый модуль отдельно
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNUP -->
+    <section id="signup" class="signup">
+        <div class="container">
+            <h2>Записаться на курс</h2>
+            
+            <div class="form-container">
+                <p style="text-align: center; margin-bottom: 1.5rem; color: var(--dark-brown);">
+                    Оставьте свои контакты, и мы свяжемся с вами в ближайшее время
+                </p>
+
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон (можно WhatsApp)</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Дополнительно</label>
+                        <textarea id="message" name="message" placeholder="Какой модуль вас интересует? Есть ли вопросы?"></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">Отправить заявку</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--muted);">
+                    Нажимая кнопку, вы даёте согласие на обработку ваших данных
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Курс "8 граней женщины". Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Простая обработка формы (отправка на почту потребует бэкенда)
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за вашу заявку! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // Smooth scroll для навигации
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
